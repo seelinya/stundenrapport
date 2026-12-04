@@ -72,6 +72,13 @@
     { date: "2025-06", img: "lupf.jpg", tag: "Interview", title: "Schwinger der Woche", text: "Nach dem ersten Kranzfestsieg in Sachseln.", url: "https://www.schlussgang.ch/aktuell/im-interview-marc-lustenberger-zum-ersten-kranzfestsieg", src: "Schlussgang" }
   ];
 
+  // Instagram: neueste Beiträge automatisch anzeigen.
+  // Instagram erlaubt kein direktes Auslesen ohne Zugang. Am einfachsten: kostenloses Konto bei behold.so,
+  // Instagram verbinden, dort einen «JSON Feed» erstellen und die Feed-URL hier eintragen,
+  // z. B. "https://feeds.behold.so/AbCdEf123". Leer = Platzhalter-Bilder mit Link aufs Profil.
+  var INSTAGRAM_FEED_URL = "";
+  var INSTAGRAM_PROFILE = "https://www.instagram.com/marc_lustenberger/";
+
   // Für das Bestellformular (form.js)
   window.MARC = { CONTACT_EMAIL: CONTACT_EMAIL, PRODUCTS: PRODUCTS };
 
@@ -421,6 +428,38 @@
     heroEl.style.setProperty("--mx", (e.clientX - r.left) + "px");
     heroEl.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
+
+  // --- Instagram-Feed ----------------------------------------------------
+  var igBox = document.getElementById("ig-feed");
+  if (igBox) {
+    var igTile = function (href, img, caption, isVideo) {
+      var li = el("li", "m-ig__item");
+      var a = el("a"); a.href = href; a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", caption ? "Instagram-Beitrag: " + caption.slice(0, 80) : "Instagram-Beitrag ansehen");
+      var im = el("img"); im.src = img; im.alt = ""; im.loading = "lazy";
+      a.appendChild(im);
+      if (isVideo) a.appendChild(el("span", "m-ig__play"));
+      if (caption) a.appendChild(el("span", "m-ig__cap", caption.length > 110 ? caption.slice(0, 107) + "…" : caption));
+      li.appendChild(a); igBox.appendChild(li);
+    };
+    var igFallback = function () {
+      igBox.innerHTML = "";
+      (igBox.getAttribute("data-fallback") || "").split(",").filter(Boolean).forEach(function (f) {
+        igTile(INSTAGRAM_PROFILE, "assets/img/" + f, "", false);
+      });
+    };
+    if (INSTAGRAM_FEED_URL && window.fetch) {
+      fetch(INSTAGRAM_FEED_URL).then(function (r) { return r.json(); }).then(function (data) {
+        var posts = Array.isArray(data) ? data : (data.posts || []);
+        if (!posts.length) return igFallback();
+        posts.slice(0, 6).forEach(function (p) {
+          var isVideo = p.mediaType === "VIDEO";
+          var img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || (isVideo ? p.thumbnailUrl : p.mediaUrl) || p.mediaUrl;
+          igTile(p.permalink || INSTAGRAM_PROFILE, img, p.prunedCaption || p.caption || "", isVideo);
+        });
+      }).catch(igFallback);
+    } else igFallback();
+  }
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

@@ -908,3 +908,20 @@ body { font-weight: 400; }
   .p3d__card { transition: transform .5s var(--spring); }
   .p3d__card:hover { transform: translateY(-6px); }
 }
+
+/* Instagram-Feed */
+.m-ig { background: #fff; }
+.m-ig__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.m-ig__item a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #E9EDF0; color: #fff; text-decoration: none; }
+.m-ig__item img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .6s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.m-ig__item a:hover img, .m-ig__item a:focus-visible img { filter: saturate(.9) contrast(1.04); transform: scale(1.05); }
+.m-ig__item a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent 60%); opacity: 0; transition: opacity .4s; }
+.m-ig__item a:hover::after { opacity: 1; }
+.m-ig__cap { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 10px; font-size: var(--t-small); line-height: 1.35; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.m-ig__item a:hover .m-ig__cap { opacity: 1; transform: none; }
+.m-ig__play { position: absolute; z-index: 1; top: 10px; right: 10px; width: 0; height: 0; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
+.m-ig__handle { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; }
+.m-ig__handle svg { width: 22px; height: 22px; color: var(--blue); transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.m-ig__handle:hover svg { transform: rotate(-12deg) scale(1.15); }
+@media (max-width: 900px) { .m-ig__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .m-ig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
