@@ -973,3 +973,29 @@ body { font-weight: 400; }
   @keyframes m-cue { to { top: 110%; } }
 }
 @media (prefers-reduced-motion: reduce), (max-width: 640px) { .m-hero__cue { display: none; } }
+
+/* ==========================================================================
+   Lebendiger Hintergrund: weiche Farbflächen ziehen langsam, feines Korn
+   ========================================================================== */
+.has-aura { position: relative; isolation: isolate; }
+.m-aura { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; --a1: rgba(79,107,127,.24); --a2: rgba(130,160,182,.30); }
+.m-aura i { position: absolute; width: clamp(320px, 46vw, 760px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--a1) 0%, transparent 66%); filter: blur(30px); will-change: transform; }
+.m-aura i:nth-child(1) { top: -18%; left: -12%; }
+.m-aura i:nth-child(2) { bottom: -24%; right: -14%; background: radial-gradient(circle, var(--a2) 0%, transparent 66%); }
+.m-aura i:nth-child(3) { top: 30%; left: 42%; width: clamp(220px, 30vw, 480px); opacity: .7; }
+.m-aura::after { content: ""; position: absolute; inset: -50%; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* Auf Blau und Dunkel: hellere Flächen, die das Licht aufhellen */
+.m-hero .m-aura, .m-facts .m-aura, .m-life .m-aura, .m-band .m-aura, .sp-cta .m-aura { --a1: rgba(167,195,215,.28); --a2: rgba(255,255,255,.12); }
+.m-hero .m-aura, .m-band .m-aura { z-index: 1; mix-blend-mode: screen; }
+.m-hero .m-aura::after, .m-band .m-aura::after { opacity: .08; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-aura i:nth-child(1) { animation: m-float1 26s ease-in-out infinite alternate; }
+  .m-aura i:nth-child(2) { animation: m-float2 32s ease-in-out infinite alternate; }
+  .m-aura i:nth-child(3) { animation: m-float3 38s ease-in-out infinite alternate; }
+  .m-aura::after { animation: m-grain 1.2s steps(4) infinite; }
+  @keyframes m-float1 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(18vw, 12vh) scale(1.15); } 100% { transform: translate(6vw, 28vh) scale(.95); } }
+  @keyframes m-float2 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-22vw, -10vh) scale(.9); } 100% { transform: translate(-8vw, -26vh) scale(1.12); } }
+  @keyframes m-float3 { 0% { transform: translate(0,0); } 50% { transform: translate(-16vw, 14vh) scale(1.2); } 100% { transform: translate(14vw, -8vh) scale(.9); } }
+  @keyframes m-grain { 0% { transform: translate(0,0); } 25% { transform: translate(-5%, 3%); } 50% { transform: translate(4%, -4%); } 75% { transform: translate(-3%, -2%); } 100% { transform: translate(2%, 5%); } }
+}

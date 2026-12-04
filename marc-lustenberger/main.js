@@ -505,6 +505,16 @@
     }
   })();
 
+  // Lebendiger Hintergrund: weiche Farbflächen in die Sektionen setzen
+  document.querySelectorAll(".m-hero, .m-facts, .sec, .contact, .m-band, .sp-cta, .fs-top").forEach(function (sec) {
+    if (sec.querySelector(":scope > .m-aura")) return;
+    var a = document.createElement("div");
+    a.className = "m-aura"; a.setAttribute("aria-hidden", "true");
+    a.innerHTML = "<i></i><i></i><i></i>";
+    sec.classList.add("has-aura");
+    sec.insertBefore(a, sec.firstChild);
+  });
+
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
