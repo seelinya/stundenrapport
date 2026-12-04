@@ -59,11 +59,16 @@
   var TERMINE = [];
 
   // Letzte Resultate (neueste zuerst) – erscheinen im Kalender unter den Terminen
-  var RESULTATE = [
-    { date: "2026-07-05", name: "Innerschweizer Schwingfest", place: "Arth", rank: "1a", note: "Festsieg" },
-    { date: "2025-08-31", name: "Eidgenössisches", place: "Mollis", rank: "Kranz", note: "Eidgenosse" },
-    { date: "2025-06-01", name: "Ob- und Nidwaldner Kantonales", place: "Sachseln", rank: "1.", note: "Erster Festsieg" }
-  ];
+  // Saison 2026 – wird gezeigt, solange für die neue Saison noch keine TERMINE eingetragen sind
+  // Quellen: marc-lustenberger.ch (Erfolge & Resultate), schlussgang.ch, entlebucher-schwingerverband.ch
+  var SAISON = { jahr: "2026", feste: [
+    { date: "2026-04-26", name: "Ob- und Nidwaldner Kantonales", place: "Hergiswil", rank: "6.", kranz: true },
+    { date: "2026-05-10", name: "Zuger Kantonales", place: "Oberägeri", rank: "3.", kranz: true },
+    { date: "2026-05-25", name: "Luzerner Kantonales", place: "Ruswil", rank: "", kranz: true },
+    { date: "2026-07-05", name: "Innerschweizer Schwingfest", place: "Arth", rank: "1a", kranz: true, note: "Festsieg" },
+    { date: "2026-07-26", name: "Brünig-Schwinget", place: "Brünig", rank: "2.", kranz: true },
+    { date: "2026-10", name: "Herbstschwinget", place: "Schachen", rank: "2.", note: "Schlussgang" }
+  ]};
 
   // News (neueste zuerst)
   var NEWS = [
@@ -127,68 +132,51 @@
 
   // --- Sponsoren --------------------------------------------------------
   var tiers = document.getElementById("tiers");
-  if (tiers) {
-    var bento = el("div", "m-bento");
-    var logoTile = function (s, cls, label) {
-      var t = el(s.url ? "a" : "div", "m-bento__tile " + cls);
+  if (tiers) SPONSORS.forEach(function (g, gi) {
+    var row = el("div", "m-sp" + (gi === 0 ? " m-sp--main" : gi === 1 ? " m-sp--co" : ""));
+    row.appendChild(el("h3", "m-sp__tier", g.tier));
+    var ul = el("ul", "m-sp__logos");
+    g.items.forEach(function (s) {
+      var li = el("li");
+      var t = el(s.url ? "a" : "div", "m-sp__logo");
       if (s.url) { t.href = s.url; t.target = "_blank"; t.rel = "noopener"; }
       t.title = s.name;
-      if (label) t.appendChild(el("span", "m-bento__label", label));
       var img = el("img"); img.src = "assets/logos/" + s.logo; img.alt = s.name; img.loading = "lazy"; img.decoding = "async";
-      t.appendChild(img);
-      return t;
-    };
-    SPONSORS.forEach(function (g, gi) {
-      if (gi === 0) g.items.forEach(function (s) { bento.appendChild(logoTile(s, "m-bento__tile--main", "Hauptsponsor")); });
-      else if (gi === 1) g.items.forEach(function (s) { bento.appendChild(logoTile(s, "m-bento__tile--co", "")); });
+      t.appendChild(img); li.appendChild(t); ul.appendChild(li);
     });
-    var cta = el("a", "m-bento__tile m-bento__cta");
-    cta.href = "sponsoring.html";
-    cta.appendChild(el("span", "m-bento__label", "Dein Platz"));
-    cta.appendChild(el("strong", "", "Dein Logo hier?"));
-    cta.appendChild(el("span", "m-bento__go", "Partner werden →"));
-    bento.appendChild(cta);
-    var rest = el("div", "m-bento__rest");
-    SPONSORS.slice(2).forEach(function (g) {
-      var col = el("div", "m-bento__group");
-      col.appendChild(el("span", "m-bento__label", g.tier));
-      var ul = el("ul");
-      g.items.forEach(function (s) { var li = el("li"); li.appendChild(logoTile(s, "m-bento__tile--sm", "")); ul.appendChild(li); });
-      col.appendChild(ul); rest.appendChild(col);
-    });
-    tiers.appendChild(el("p", "m-bento__intro", "Meine Sponsoren"));
-    tiers.appendChild(bento);
-    tiers.appendChild(rest);
-  }
+    row.appendChild(ul);
+    tiers.appendChild(row);
+  });
 
   // --- Kalender & News ------------------------------------------------
   var MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
   var MONTHS_LONG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   var cal = document.getElementById("kalender");
   if (cal) {
-    var now = new Date(); var today = now.toISOString().slice(0, 10);
+    var today = new Date().toISOString().slice(0, 10);
     var next = TERMINE.filter(function (t) { return t.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    var card = function (cls, d, kicker, name, place, badge) {
-      var li = el("li", "m-ev " + cls);
-      var p = d ? d.split("-") : [];
-      var date = el("div", "m-ev__date");
-      if (p.length === 3) { date.appendChild(el("b", "", String(parseInt(p[2], 10)))); date.appendChild(el("span", "", MONTHS[parseInt(p[1], 10) - 1] + " " + p[0])); }
-      else date.appendChild(el("b", "m-ev__soon", "2027"));
-      li.appendChild(date);
-      var body = el("div", "m-ev__body");
-      body.appendChild(el("span", "m-ev__kicker", kicker));
-      body.appendChild(el("strong", "m-ev__name", name));
-      if (place) body.appendChild(el("span", "m-ev__place", place));
-      li.appendChild(body);
-      if (badge) li.appendChild(el("span", "m-ev__badge", badge));
+    var list = next.length ? next : SAISON.feste;
+    var note = document.getElementById("kalender-note");
+    if (note) note.textContent = next.length ? "Saison " + next[0].date.slice(0, 4) : "Saison " + SAISON.jahr + " · Die Termine " + (parseInt(SAISON.jahr, 10) + 1) + " folgen";
+    list.forEach(function (t) {
+      var li = el("li", "m-fest" + (next.length ? " m-fest--next" : ""));
+      var p = t.date.split("-");
+      var d = el("span", "m-fest__date");
+      d.appendChild(el("b", "", p[2] ? String(parseInt(p[2], 10)) : MONTHS[parseInt(p[1], 10) - 1]));
+      d.appendChild(el("span", "", p[2] ? MONTHS[parseInt(p[1], 10) - 1] : p[0]));
+      li.appendChild(d);
+      var m = el("span", "m-fest__main");
+      m.appendChild(el("strong", "m-fest__name", t.name));
+      m.appendChild(el("span", "m-fest__place", t.place));
+      li.appendChild(m);
+      var r = el("span", "m-fest__res");
+      if (t.note) r.appendChild(el("span", "m-fest__note", t.note));
+      if (t.kranz && t.rank) r.appendChild(el("span", "m-fest__note", "Kranz"));
+      if (t.rank) r.appendChild(el("b", "m-fest__rank", t.rank));
+      else if (t.kranz) r.appendChild(el("b", "m-fest__rank m-fest__rank--txt", "Kranz"));
+      li.appendChild(r);
       cal.appendChild(li);
-    };
-    if (next.length) next.forEach(function (t, i) {
-      var days = Math.round((new Date(t.date + "T12:00:00") - now) / 864e5);
-      card("m-ev--next" + (i === 0 ? " m-ev--first" : ""), t.date, i === 0 ? (days <= 0 ? "Heute" : "In " + days + (days === 1 ? " Tag" : " Tagen")) : "Bald", t.name, t.place, i === 0 ? "Sei dabei" : "");
     });
-    else card("m-ev--next m-ev--first", "", "Saison 2027", "Meine Schwingfeste folgen bald", "Sobald die Einteilungen feststehen, siehst du hier, wo ich schwinge.", "");
-    RESULTATE.forEach(function (r) { card("m-ev--past", r.date, r.note, r.name, r.place, r.rank); });
   }
   var newsList = document.getElementById("news-list");
   if (newsList) NEWS.slice(0, 3).forEach(function (n) {
@@ -471,7 +459,7 @@
   // Mehr Bewegung: Staffelung, Zitatband-Parallax
   (function () {
     if (reduce || !("IntersectionObserver" in window)) return;
-    var groups = document.querySelectorAll(".m-slider, .m-bento, .m-bento__rest, .m-packs, .sp-tiles");
+    var groups = document.querySelectorAll(".m-slider, .m-fests, .m-sp__logos, .m-packs, .sp-tiles");
     var so = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
         if (!e.isIntersecting) return;

@@ -237,24 +237,18 @@
 <!-- ============ KALENDER & NEWS ============ -->
 <section class="m-news sec" id="news">
   <div class="wrap">
-    <div class="m-head m-head--row rv">
-      <div>
+    <div class="m-cal2">
+      <div class="m-cal2__head rv">
         <p class="m-eyebrow">Kalender</p>
         <h2 class="h2">Sei dabei.</h2>
         <p class="m-head__lead">Hier siehst du, wo ich schwinge. Komm vorbei und feu mich an.</p>
+        <p class="m-cal2__note" id="kalender-note"></p>
       </div>
-      <div class="m-slider__nav">
-        <button type="button" class="m-slider__btn" data-for="kalender" data-dir="-1" aria-label="Zurück">←</button>
-        <button type="button" class="m-slider__btn" data-for="kalender" data-dir="1" aria-label="Weiter">→</button>
-      </div>
+      <ol class="m-fests" id="kalender" aria-label="Schwingfeste"></ol>
     </div>
-  </div>
-  <ol class="m-slider m-evs" id="kalender" data-slider aria-label="Schwingfeste"></ol>
-  <div class="wrap">
     <div class="m-newsblock">
       <div class="m-newsblock__head rv">
         <p class="m-eyebrow">News</p>
-        <h3 class="m-newsblock__title">Was läuft.</h3>
       </div>
       <div class="m-news__list" id="news-list"></div>
     </div>
