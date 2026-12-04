@@ -127,24 +127,39 @@
 
   // --- Sponsoren --------------------------------------------------------
   var tiers = document.getElementById("tiers");
-  if (tiers) SPONSORS.forEach(function (group) {
-    var tier = el("div", "tier" + (group.main ? " tier--main" : ""));
-    tier.appendChild(el("h3", "tier__name", group.tier));
-    var ul = el("ul", "tier__logos");
-    group.items.forEach(function (s) {
-      var li = el("li");
-      var tile = el(s.url ? "a" : "div", "logo-tile");
-      if (s.url) { tile.href = s.url; tile.target = "_blank"; tile.rel = "noopener"; }
-      var img = el("img");
-      img.src = "assets/logos/" + s.logo; img.alt = s.name; img.loading = "lazy";
-      tile.title = s.name;
-      tile.appendChild(img);
-      li.appendChild(tile);
-      ul.appendChild(li);
+  if (tiers) {
+    var bento = el("div", "m-bento");
+    var logoTile = function (s, cls, label) {
+      var t = el(s.url ? "a" : "div", "m-bento__tile " + cls);
+      if (s.url) { t.href = s.url; t.target = "_blank"; t.rel = "noopener"; }
+      t.title = s.name;
+      if (label) t.appendChild(el("span", "m-bento__label", label));
+      var img = el("img"); img.src = "assets/logos/" + s.logo; img.alt = s.name; img.loading = "lazy"; img.decoding = "async";
+      t.appendChild(img);
+      return t;
+    };
+    SPONSORS.forEach(function (g, gi) {
+      if (gi === 0) g.items.forEach(function (s) { bento.appendChild(logoTile(s, "m-bento__tile--main", "Hauptsponsor")); });
+      else if (gi === 1) g.items.forEach(function (s) { bento.appendChild(logoTile(s, "m-bento__tile--co", "")); });
     });
-    tier.appendChild(ul);
-    tiers.appendChild(tier);
-  });
+    var cta = el("a", "m-bento__tile m-bento__cta");
+    cta.href = "sponsoring.html";
+    cta.appendChild(el("span", "m-bento__label", "Dein Platz"));
+    cta.appendChild(el("strong", "", "Dein Logo hier?"));
+    cta.appendChild(el("span", "m-bento__go", "Partner werden →"));
+    bento.appendChild(cta);
+    var rest = el("div", "m-bento__rest");
+    SPONSORS.slice(2).forEach(function (g) {
+      var col = el("div", "m-bento__group");
+      col.appendChild(el("span", "m-bento__label", g.tier));
+      var ul = el("ul");
+      g.items.forEach(function (s) { var li = el("li"); li.appendChild(logoTile(s, "m-bento__tile--sm", "")); ul.appendChild(li); });
+      col.appendChild(ul); rest.appendChild(col);
+    });
+    tiers.appendChild(el("p", "m-bento__intro", "Meine Sponsoren"));
+    tiers.appendChild(bento);
+    tiers.appendChild(rest);
+  }
 
   // --- Kalender & News ------------------------------------------------
   var MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -153,46 +168,27 @@
   if (cal) {
     var now = new Date(); var today = now.toISOString().slice(0, 10);
     var next = TERMINE.filter(function (t) { return t.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    var fmtDate = function (d) {
-      var p = d.split("-");
-      if (p.length === 3) return parseInt(p[2], 10) + ". " + MONTHS_LONG[parseInt(p[1], 10) - 1] + " " + p[0];
-      if (p.length === 2) return MONTHS_LONG[parseInt(p[1], 10) - 1] + " " + p[0];
-      return p[0];
+    var card = function (cls, d, kicker, name, place, badge) {
+      var li = el("li", "m-ev " + cls);
+      var p = d ? d.split("-") : [];
+      var date = el("div", "m-ev__date");
+      if (p.length === 3) { date.appendChild(el("b", "", String(parseInt(p[2], 10)))); date.appendChild(el("span", "", MONTHS[parseInt(p[1], 10) - 1] + " " + p[0])); }
+      else date.appendChild(el("b", "m-ev__soon", "2027"));
+      li.appendChild(date);
+      var body = el("div", "m-ev__body");
+      body.appendChild(el("span", "m-ev__kicker", kicker));
+      body.appendChild(el("strong", "m-ev__name", name));
+      if (place) body.appendChild(el("span", "m-ev__place", place));
+      li.appendChild(body);
+      if (badge) li.appendChild(el("span", "m-ev__badge", badge));
+      cal.appendChild(li);
     };
-    // Als Nächstes: hervorgehobene Karte
-    var feat = el("div", "m-next");
-    var tag = el("span", "m-next__tag", "Als Nächstes");
-    feat.appendChild(tag);
-    if (next.length) {
-      var t0 = next[0];
-      var days = Math.round((new Date(t0.date + "T12:00:00") - now) / 864e5);
-      feat.appendChild(el("span", "m-next__date", fmtDate(t0.date) + (days >= 0 ? " · in " + days + (days === 1 ? " Tag" : " Tagen") : "")));
-      feat.appendChild(el("strong", "m-next__name", t0.name));
-      feat.appendChild(el("span", "m-next__place", t0.place));
-    } else {
-      feat.appendChild(el("span", "m-next__date", "Saison 2027"));
-      feat.appendChild(el("strong", "m-next__name", "Meine Schwingfeste folgen bald"));
-      feat.appendChild(el("span", "m-next__place", "Sobald die Einteilungen feststehen, siehst du hier, wo ich schwinge."));
-    }
-    cal.appendChild(feat);
-    var row = function (list, title, date, name, sub, end) {
-      var li = el("li", "m-row");
-      var main = el("span", "m-row__main");
-      main.appendChild(el("span", "m-row__date", date));
-      main.appendChild(el("strong", "m-row__name", name));
-      if (sub) main.appendChild(el("span", "m-row__sub", sub));
-      li.appendChild(main);
-      if (end) li.appendChild(el("span", "m-row__end", end));
-      list.appendChild(li);
-    };
-    if (next.length > 1) {
-      cal.appendChild(el("p", "m-rows__title", "Weitere Termine"));
-      var ul1 = el("ul", "m-rows"); cal.appendChild(ul1);
-      next.slice(1, 4).forEach(function (t) { row(ul1, null, fmtDate(t.date), t.name, t.place); });
-    }
-    cal.appendChild(el("p", "m-rows__title", "Zuletzt"));
-    var ul2 = el("ul", "m-rows m-rows--past"); cal.appendChild(ul2);
-    RESULTATE.slice(0, 3).forEach(function (r) { row(ul2, null, fmtDate(r.date), r.name, r.place + " · " + r.note, r.rank); });
+    if (next.length) next.forEach(function (t, i) {
+      var days = Math.round((new Date(t.date + "T12:00:00") - now) / 864e5);
+      card("m-ev--next" + (i === 0 ? " m-ev--first" : ""), t.date, i === 0 ? (days <= 0 ? "Heute" : "In " + days + (days === 1 ? " Tag" : " Tagen")) : "Bald", t.name, t.place, i === 0 ? "Sei dabei" : "");
+    });
+    else card("m-ev--next m-ev--first", "", "Saison 2027", "Meine Schwingfeste folgen bald", "Sobald die Einteilungen feststehen, siehst du hier, wo ich schwinge.", "");
+    RESULTATE.forEach(function (r) { card("m-ev--past", r.date, r.note, r.name, r.place, r.rank); });
   }
   var newsList = document.getElementById("news-list");
   if (newsList) NEWS.slice(0, 3).forEach(function (n) {
@@ -405,10 +401,9 @@
   });
 
   // Slider Erfolge & Ziele: Pfeile scrollen um eine Karte
-  var slider = document.querySelector("[data-slider]");
-  if (slider) {
-    var stepS = function () { var c = slider.querySelector(".m-card"); return c ? c.getBoundingClientRect().width + 16 : 320; };
-    var navBtns = document.querySelectorAll(".m-slider__btn");
+  document.querySelectorAll("[data-slider]").forEach(function (slider) {
+    var stepS = function () { var c = slider.firstElementChild; return c ? c.getBoundingClientRect().width + 16 : 320; };
+    var navBtns = document.querySelectorAll('.m-slider__btn[data-for="' + slider.id + '"]');
     var updS = function () {
       var max = slider.scrollWidth - slider.clientWidth - 2;
       navBtns.forEach(function (b) { b.disabled = b.getAttribute("data-dir") === "-1" ? slider.scrollLeft <= 2 : slider.scrollLeft >= max; });
@@ -419,7 +414,7 @@
     slider.addEventListener("scroll", function () { requestAnimationFrame(updS); }, { passive: true });
     window.addEventListener("resize", updS);
     updS();
-  }
+  });
 
   // Hero: heller Lichtschein folgt der Maus (wie auf «Schwing gegen mich»)
   var heroEl = document.querySelector(".m-hero");
@@ -476,7 +471,7 @@
   // Mehr Bewegung: Staffelung, Zitatband-Parallax
   (function () {
     if (reduce || !("IntersectionObserver" in window)) return;
-    var groups = document.querySelectorAll(".m-slider, .tier__logos, .m-packs, .sp-tiles");
+    var groups = document.querySelectorAll(".m-slider, .m-bento, .m-bento__rest, .m-packs, .sp-tiles");
     var so = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
         if (!e.isIntersecting) return;

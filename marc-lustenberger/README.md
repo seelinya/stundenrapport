@@ -61,6 +61,6 @@ Der Bereich «Neben dem Sägemehl» auf der Startseite zeigt die 10 neuesten Bei
 Ohne Feed-URL laufen acht Platzhalter-Bilder durch, die auf das Instagram-Profil verlinken.
 
 ## Hero-Video
-`assets/video/hero.mp4` ist ein Zusammenschnitt aus Fotos (Nah/Fern, Zoomfahrten, S/W, 1280×720, ca. 17 s, ~2 MB).
+`assets/video/hero.mp4` ist ein Sport-Schnitt aus Fotos (harte Schnitte, Nahaufnahmen, Blitze, Filmkorn, S/W, 1280×720, ca. 13 s, ~1.7 MB). Skript-Parameter: siehe Commit-Verlauf.
 Mit echten Videoclips ersetzen: Datei gleich benennen, stumm, ideal 10–20 s, 1280×720, H.264, unter 4 MB.
 Das Video wird erst nach dem Laden der Seite geholt; bis dahin ist `jubel.jpg` zu sehen.

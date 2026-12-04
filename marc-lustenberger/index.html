@@ -191,7 +191,6 @@
   <img class="hero__img" src="assets/img/jubel.jpg" width="1440" height="960" alt="Marc Lustenberger jubelt nach einem gewonnenen Gang" fetchpriority="high" decoding="async">
   <video class="m-hero__video" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/hero.mp4"></video>
   <div class="m-hero__shade" aria-hidden="true"></div>
-  <div class="m-hero__fx" aria-hidden="true"><i></i></div>
   <div class="m-spot" aria-hidden="true"></div>
   <div class="wrap m-hero__content">
     <h1 class="m-hero__title"><span>Marc</span><span>Lustenberger</span></h1>
@@ -237,19 +236,26 @@
 <!-- ============ KALENDER & NEWS ============ -->
 <section class="m-news sec" id="news">
   <div class="wrap">
-    <div class="m-head rv">
-      <p class="m-eyebrow">Kalender &amp; News</p>
-      <h2 class="h2">Was läuft.</h2>
+    <div class="m-head m-head--row rv">
+      <div>
+        <p class="m-eyebrow">Kalender</p>
+        <h2 class="h2">Sei dabei.</h2>
+        <p class="m-head__lead">Hier siehst du, wo ich schwinge. Komm vorbei und feu mich an.</p>
+      </div>
+      <div class="m-slider__nav">
+        <button type="button" class="m-slider__btn" data-for="kalender" data-dir="-1" aria-label="Zurück">←</button>
+        <button type="button" class="m-slider__btn" data-for="kalender" data-dir="1" aria-label="Weiter">→</button>
+      </div>
     </div>
-    <div class="m-news__grid">
-      <div class="m-cal rv">
-        <h3 class="m-sub">Kalender</h3>
-        <div class="m-cal__box" id="kalender"></div>
+  </div>
+  <ol class="m-slider m-evs" id="kalender" data-slider aria-label="Schwingfeste"></ol>
+  <div class="wrap">
+    <div class="m-newsblock">
+      <div class="m-newsblock__head rv">
+        <p class="m-eyebrow">News</p>
+        <h3 class="m-newsblock__title">Was läuft.</h3>
       </div>
-      <div class="m-news__col rv">
-        <h3 class="m-sub">News</h3>
-        <div class="m-news__list" id="news-list"></div>
-      </div>
+      <div class="m-news__list" id="news-list"></div>
     </div>
   </div>
 </section>
@@ -263,12 +269,12 @@
         <h2 class="h2">Das habe ich erreicht.</h2>
       </div>
       <div class="m-slider__nav">
-        <button type="button" class="m-slider__btn" data-dir="-1" aria-label="Zurück">←</button>
-        <button type="button" class="m-slider__btn" data-dir="1" aria-label="Weiter">→</button>
+        <button type="button" class="m-slider__btn" data-for="erfolge-slider" data-dir="-1" aria-label="Zurück">←</button>
+        <button type="button" class="m-slider__btn" data-for="erfolge-slider" data-dir="1" aria-label="Weiter">→</button>
       </div>
     </div>
   </div>
-  <ol class="m-slider" data-slider aria-label="Erfolge und Ziele">
+  <ol class="m-slider" id="erfolge-slider" data-slider aria-label="Erfolge und Ziele">
       <li class="m-card" tabindex="0">
         <figure class="m-card__img"><img decoding="async" src="assets/img/bub-saegemehl.jpg" width="321" height="370" alt="Zwei Buben schwingen im Sägemehl" loading="lazy"></figure>
         <div class="m-card__body"><b>2010</b><strong>Endlich im Sägemehl</strong><span>Mit sieben Jahren durfte ich endlich mit dem Schwingtraining beginnen</span></div>
@@ -315,8 +321,7 @@
 
 
 
-    <div class="m-thanks rv">
-      <h3 class="m-sub">Meine Sponsoren</h3>
+    <div class="m-thanks">
       <div class="tiers" id="tiers"></div>
     </div>
   </div>
@@ -524,6 +529,10 @@
   </div>
 </section>
 
+<aside class="m-sbar" aria-label="Haupt- und Co-Sponsoren">
+  <div class="logo-marquee"><div class="logo-marquee__track" id="marquee" data-top></div></div>
+</aside>
+
 <!-- ============ HALTUNG ============ -->
 <section class="m-band">
   <img decoding="async" class="m-band__img" src="assets/img/zweikampf.jpg" width="1440" height="959" alt="" loading="lazy">
@@ -534,10 +543,6 @@
     </blockquote>
   </div>
 </section>
-
-<aside class="m-sbar" aria-label="Haupt- und Co-Sponsoren">
-  <div class="logo-marquee"><div class="logo-marquee__track" id="marquee" data-top></div></div>
-</aside>
 
 </main>
 

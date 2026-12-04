@@ -1102,24 +1102,89 @@ body { font-weight: 400; }
   .m-row__end { min-width: 46px; height: 46px; }
 }
 
-/* ==========================================================================
-   Hero: fliessender Farbverlauf und Milchglas über dem Video
-   ========================================================================== */
-.m-hero__fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-.m-hero__fx::before { content: ""; position: absolute; inset: -40%; opacity: .55; mix-blend-mode: soft-light;
-  background: conic-gradient(from 0deg at 50% 50%, rgba(79,107,127,.9), rgba(0,0,0,.0) 25%, rgba(167,195,215,.8) 45%, rgba(0,0,0,0) 65%, rgba(238,235,228,.6) 82%, rgba(79,107,127,.9)); }
-.m-hero__fx::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%;
-  background: linear-gradient(180deg, rgba(20,30,38,0) 0%, rgba(20,30,38,.35) 100%);
-  -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
-.m-hero__fx i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; mix-blend-mode: screen; opacity: .35;
-  background: radial-gradient(circle, rgba(120,155,180,.55), transparent 62%); top: -20%; right: -15%; }
-@media (prefers-reduced-motion: no-preference) {
-  .m-hero__fx::before { animation: m-swirl 40s linear infinite; will-change: transform; }
-  .m-hero__fx i { animation: m-orb 18s ease-in-out infinite alternate; will-change: transform; }
-  @keyframes m-swirl { to { transform: rotate(360deg); } }
-  @keyframes m-orb { to { transform: translate3d(-35vw, 30vh, 0) scale(1.2); } }
-}
 .m-hero__content { position: relative; z-index: 2; }
 .m-sbar { padding: clamp(36px, 4vw, 56px) 0 !important; margin: 0 !important; border-top: 0 !important; }
 .m-sbar .logo-marquee { margin: 0 !important; }
+
+/* ==========================================================================
+   Sei dabei – Schwingfeste als Karten-Slider
+   ========================================================================== */
+.m-news { background: #F3F4F5; }
+.m-news .m-head__lead { margin-top: 12px; }
+.m-evs { padding-bottom: 6px; }
+.m-ev { position: relative; flex: 0 0 clamp(270px, 24vw, 330px); scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr auto; gap: 22px; min-height: 340px; padding: 26px 26px 24px; background: #fff; color: var(--ink); overflow: hidden; isolation: isolate; transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .5s; }
+.m-ev:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(20,35,45,.12); }
+.m-ev__date { display: grid; gap: 2px; line-height: 1; }
+.m-ev__date b { font-weight: 900; font-size: clamp(56px, 5vw, 76px); letter-spacing: -.02em; }
+.m-ev__date span { font-weight: 900; font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+.m-ev__body { display: grid; gap: 8px; align-content: end; }
+.m-ev__kicker { font-weight: 900; font-size: var(--t-label); letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+.m-ev__name { font-weight: 900; text-transform: uppercase; font-size: 21px; line-height: 1.1; }
+.m-ev__place { color: #5B656E; font-size: var(--t-small); }
+.m-ev__badge { justify-self: start; display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 14px; border-radius: 999px; border: 1px solid #CBD4DB; color: var(--blue); font-weight: 900; font-size: 16px; transition: background .4s, color .4s, border-color .4s; }
+.m-ev:hover .m-ev__badge { background: var(--blue); border-color: var(--blue); color: #fff; }
+/* Nächstes Fest: dunkle Bildkarte */
+.m-ev--first { color: #fff; background: #1f2c36; flex-basis: clamp(300px, 34vw, 460px); }
+.m-ev--first::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(31,44,54,.25) 0%, rgba(31,44,54,.92) 78%), url("assets/img/ring.jpg") 50% 25% / cover; filter: grayscale(1); transition: transform 1.6s cubic-bezier(.16,1,.3,1); }
+.m-ev--first:hover::before { transform: scale(1.06); }
+.m-ev--first .m-ev__date b { font-size: clamp(64px, 6vw, 96px); color: #fff; }
+.m-ev--first .m-ev__date span, .m-ev--first .m-ev__kicker { color: #A9BCCB; }
+.m-ev--first .m-ev__place { color: rgba(255,255,255,.8); }
+.m-ev--first .m-ev__name { font-size: clamp(24px, 2.2vw, 32px); }
+.m-ev--first .m-ev__badge { background: #fff; color: var(--ink); border-color: #fff; }
+.m-ev__soon { color: rgba(255,255,255,.22) !important; }
+.m-ev--past .m-ev__date b { color: #C9D1D8; }
+.m-ev--past:hover .m-ev__date b { color: var(--ink); transition: color .4s; }
+
+/* News: drei Bildkarten */
+.m-newsblock { margin-top: clamp(64px, 8vw, 110px); }
+.m-newsblock__head { margin-bottom: 26px; }
+.m-newsblock__title { margin: 10px 0 0; font-weight: 900; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; }
+.m-news__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.m-newsitem { grid-template-columns: 1fr !important; gap: 0 !important; padding: 0 !important; align-content: start; }
+.m-newsitem__img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; }
+.m-newsitem__txt { padding: 22px 22px 26px !important; gap: 8px !important; }
+.m-newsitem::after { top: 14px; right: 14px; background: rgba(255,255,255,.9); border-color: transparent; }
+@media (max-width: 900px) { .m-news__list { grid-template-columns: 1fr; } .m-newsitem { grid-template-columns: 120px minmax(0,1fr) !important; } .m-newsitem__img { aspect-ratio: 1; height: 100% !important; } .m-newsitem__txt { padding: 14px 16px !important; } .m-newsitem::after { display: none; } }
+@media (max-width: 560px) { .m-ev { flex-basis: 78vw; min-height: 300px; } .m-ev--first { flex-basis: 86vw; } }
+
+/* ==========================================================================
+   Sponsoring Startseite – Bento-Raster
+   ========================================================================== */
+.m-spons { background: #fff; }
+.m-thanks { margin-top: clamp(56px, 7vw, 96px); }
+.m-thanks .tiers { display: block !important; }
+.m-bento__intro { margin: 0 0 18px; font-weight: 900; font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+.m-bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.m-bento__tile { position: relative; display: grid; place-items: center; min-height: 150px; padding: 28px; background: #F3F4F5; text-decoration: none; color: var(--ink); overflow: hidden; transition: background .4s, transform .6s cubic-bezier(.16,1,.3,1), box-shadow .5s; }
+.m-bento__tile img { max-width: 78%; max-height: 64px; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .4s, opacity .4s, scale .6s cubic-bezier(.16,1,.3,1); }
+.m-bento__tile:hover { background: #fff; transform: translateY(-4px); box-shadow: 0 20px 44px rgba(20,35,45,.10); }
+.m-bento__tile:hover img { filter: none; opacity: 1; scale: 1.05; }
+.m-bento__tile--main { grid-column: span 3; min-height: 230px; }
+.m-bento__tile--main img { max-height: 96px; max-width: 62%; }
+.m-bento__tile--co { grid-column: span 2; }
+.m-bento__label { position: absolute; top: 16px; left: 18px; font-weight: 900; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+.m-bento__cta { grid-column: span 6; min-height: 120px; grid-template-columns: 1fr auto; place-items: center start; padding: 26px 30px; background: var(--blue); color: #fff; }
+.m-bento__cta .m-bento__label { position: static; grid-column: 1 / -1; color: #C9D6E0; margin-bottom: -10px; }
+.m-bento__cta strong { font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 2.6vw, 36px); line-height: 1; }
+.m-bento__go { justify-self: end; padding: 14px 24px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-weight: 900; font-size: var(--t-btn); letter-spacing: .14em; text-transform: uppercase; transition: background .35s, color .35s; }
+.m-bento__cta:hover { background: #435C6E; }
+.m-bento__cta:hover .m-bento__go { background: #fff; color: var(--blue); }
+.m-bento__rest { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.m-bento__group { display: grid; gap: 12px; align-content: start; padding-top: 16px; border-top: 1px solid #E1E5E8; }
+.m-bento__group > .m-bento__label { position: static; }
+.m-bento__group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.m-bento__tile--sm { min-height: 84px; padding: 16px; }
+.m-bento__tile--sm img { max-height: 40px; }
+@media (max-width: 900px) {
+  .m-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-bento__tile--main { grid-column: span 2; min-height: 170px; }
+  .m-bento__tile--co { grid-column: span 1; min-height: 110px; padding: 18px; }
+  .m-bento__cta { grid-column: span 2; grid-template-columns: 1fr; gap: 14px; }
+  .m-bento__go { justify-self: start; }
+  .m-bento__rest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.m-bento__tile img { width: 58%; max-width: 220px; max-height: 90px; height: auto; }
+.m-bento__tile--main img { width: 52%; max-width: 330px; max-height: 130px; }
+.m-bento__tile--sm img { width: 70%; max-width: 150px; max-height: 52px; }
+@media (max-width: 900px) { .m-bento__tile--co img { width: 72%; } }
