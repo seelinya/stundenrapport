@@ -314,7 +314,7 @@
         }
         io.unobserve(t);
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
 
     document.querySelectorAll(".rv, .rv-group, .band").forEach(function (n) {
       if (n.getBoundingClientRect().top > window.innerHeight && !reduce) n.classList.add("is-armed");
@@ -483,7 +483,7 @@
         e.target.classList.add("is-in"); e.target.classList.remove("is-armed");
         so.unobserve(e.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
     groups.forEach(function (g) {
       g.classList.remove("rv-group", "is-armed", "is-in");
       g.setAttribute("data-stagger", "");
@@ -509,14 +509,20 @@
   var auraIO = "IntersectionObserver" in window ? new IntersectionObserver(function (en) {
     en.forEach(function (e) { e.target.classList.toggle("is-vis", e.isIntersecting); });
   }) : null;
-  document.querySelectorAll(".m-hero, .m-facts, .sec, .contact, .m-band, .sp-cta, .fs-top").forEach(function (sec) {
+  document.querySelectorAll(".m-facts, .sec, .contact, .m-band, .sp-cta, .fs-products").forEach(function (sec) {
     if (sec.querySelector(":scope > .m-aura")) return;
     var a = document.createElement("div");
     a.className = "m-aura"; a.setAttribute("aria-hidden", "true");
-    a.innerHTML = "<i></i><i></i><i></i>";
+    
     sec.classList.add("has-aura");
     sec.insertBefore(a, sec.firstChild);
     if (auraIO) auraIO.observe(sec); else sec.classList.add("is-vis");
+    sec.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var r = sec.getBoundingClientRect();
+      a.style.setProperty("--ax", (e.clientX - r.left) + "px");
+      a.style.setProperty("--ay", (e.clientY - r.top) + "px");
+    }, { passive: true });
   });
 
   // Hero-Video erst nach dem Laden der Seite holen, damit der Start schnell bleibt
