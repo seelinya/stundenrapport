@@ -473,6 +473,38 @@
     } else igFallback();
   }
 
+  // Mehr Bewegung: Staffelung, Zitatband-Parallax
+  (function () {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var groups = document.querySelectorAll(".m-slider, .tier__logos, .m-packs, .sp-tiles");
+    var so = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in"); e.target.classList.remove("is-armed");
+        so.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    groups.forEach(function (g) {
+      g.classList.remove("rv-group", "is-armed", "is-in");
+      g.setAttribute("data-stagger", "");
+      Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 8)); });
+      if (g.getBoundingClientRect().top > window.innerHeight) g.classList.add("is-armed");
+      so.observe(g);
+    });
+    var mband = document.querySelector(".m-band"), mimg = mband && mband.querySelector(".m-band__img");
+    if (mband) so.observe(mband);
+    if (mimg) {
+      var tick = false;
+      var move = function () {
+        tick = false;
+        var r = mband.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom > 0 && r.top < vh) mimg.style.transform = "translateY(" + ((r.top + r.height / 2 - vh / 2) * -0.1).toFixed(1) + "px)";
+      };
+      window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(move); } }, { passive: true });
+      move();
+    }
+  })();
+
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
