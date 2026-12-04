@@ -132,21 +132,25 @@
 
   // --- Sponsoren --------------------------------------------------------
   var tiers = document.getElementById("tiers");
-  if (tiers) SPONSORS.forEach(function (g, gi) {
-    var row = el("div", "m-sp" + (gi === 0 ? " m-sp--main" : gi === 1 ? " m-sp--co" : ""));
-    row.appendChild(el("h3", "m-sp__tier", g.tier));
-    var ul = el("ul", "m-sp__logos");
-    g.items.forEach(function (s) {
-      var li = el("li");
-      var t = el(s.url ? "a" : "div", "m-sp__logo");
-      if (s.url) { t.href = s.url; t.target = "_blank"; t.rel = "noopener"; }
-      t.title = s.name;
-      var img = el("img"); img.src = "assets/logos/" + s.logo; img.alt = s.name; img.loading = "lazy"; img.decoding = "async";
-      t.appendChild(img); li.appendChild(t); ul.appendChild(li);
+  if (tiers) {
+    var seen = {};
+    SPONSORS.forEach(function (g, gi) {
+      var ul = el("ul", "m-wall m-wall--" + (gi === 0 ? "main" : gi === 1 ? "co" : "rest"));
+      ul.setAttribute("aria-label", g.tier);
+      g.items.forEach(function (s) {
+        if (seen[s.logo]) return; seen[s.logo] = true;
+        var li = el("li");
+        var t = el(s.url ? "a" : "span", "m-wall__logo");
+        if (s.url) { t.href = s.url; t.target = "_blank"; t.rel = "noopener"; }
+        t.title = s.name;
+        var img = el("img"); img.src = "assets/logos/" + s.logo; img.alt = s.name; img.loading = "lazy"; img.decoding = "async";
+        t.appendChild(img); li.appendChild(t); ul.appendChild(li);
+      });
+      if (gi > 1 && tiers.lastChild && tiers.lastChild.classList.contains("m-wall--rest")) {
+        Array.prototype.slice.call(ul.children).forEach(function (li) { tiers.lastChild.appendChild(li); });
+      } else tiers.appendChild(ul);
     });
-    row.appendChild(ul);
-    tiers.appendChild(row);
-  });
+  }
 
   // --- Kalender & News ------------------------------------------------
   var MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -459,7 +463,7 @@
   // Mehr Bewegung: Staffelung, Zitatband-Parallax
   (function () {
     if (reduce || !("IntersectionObserver" in window)) return;
-    var groups = document.querySelectorAll(".m-slider, .m-fests, .m-sp__logos, .m-packs, .sp-tiles");
+    var groups = document.querySelectorAll(".m-slider, .m-fests, .m-wall, .m-packs, .sp-tiles");
     var so = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
         if (!e.isIntersecting) return;
