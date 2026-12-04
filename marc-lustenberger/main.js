@@ -133,12 +133,12 @@
   // --- Sponsoren --------------------------------------------------------
   var tiers = document.getElementById("tiers");
   if (tiers) {
-    var seen = {};
+    var restWrap = null;
     SPONSORS.forEach(function (g, gi) {
+      var grp = el("div", "m-wallgrp m-wallgrp--" + (gi === 0 ? "main" : gi === 1 ? "co" : "rest"));
+      grp.appendChild(el("h3", "m-wall__tier", g.tier));
       var ul = el("ul", "m-wall m-wall--" + (gi === 0 ? "main" : gi === 1 ? "co" : "rest"));
-      ul.setAttribute("aria-label", g.tier);
       g.items.forEach(function (s) {
-        if (seen[s.logo]) return; seen[s.logo] = true;
         var li = el("li");
         var t = el(s.url ? "a" : "span", "m-wall__logo");
         if (s.url) { t.href = s.url; t.target = "_blank"; t.rel = "noopener"; }
@@ -146,9 +146,11 @@
         var img = el("img"); img.src = "assets/logos/" + s.logo; img.alt = s.name; img.loading = "lazy"; img.decoding = "async";
         t.appendChild(img); li.appendChild(t); ul.appendChild(li);
       });
-      if (gi > 1 && tiers.lastChild && tiers.lastChild.classList.contains("m-wall--rest")) {
-        Array.prototype.slice.call(ul.children).forEach(function (li) { tiers.lastChild.appendChild(li); });
-      } else tiers.appendChild(ul);
+      grp.appendChild(ul);
+      if (gi > 1) {
+        if (!restWrap) { restWrap = el("div", "m-wallrest"); tiers.appendChild(restWrap); }
+        restWrap.appendChild(grp);
+      } else tiers.appendChild(grp);
     });
   }
 
