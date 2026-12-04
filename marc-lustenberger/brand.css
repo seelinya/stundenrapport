@@ -925,3 +925,13 @@ body { font-weight: 400; }
 .m-ig__handle:hover svg { transform: rotate(-12deg) scale(1.15); }
 @media (max-width: 900px) { .m-ig__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .m-ig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
+
+/* Einblicke: Instagram-Beiträge laufen durch */
+.m-ig-run { overflow: hidden; margin-top: 4px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.m-ig-run__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; width: max-content; }
+.m-ig-run__track.is-ready { animation: marquee 55s linear infinite; }
+.m-ig-run:hover .m-ig-run__track { animation-play-state: paused; }
+.m-ig-run .m-ig__item { flex: none; width: clamp(200px, 22vw, 300px); }
+.m-ig-run .m-ig__item a { background: #3B5263; }
+.m-life .m-insta { margin-top: 26px; }
+@media (prefers-reduced-motion: reduce) { .m-ig-run__track.is-ready { animation: none; } .m-ig-run { overflow-x: auto; } }

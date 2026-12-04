@@ -442,21 +442,33 @@
       if (caption) a.appendChild(el("span", "m-ig__cap", caption.length > 110 ? caption.slice(0, 107) + "…" : caption));
       li.appendChild(a); igBox.appendChild(li);
     };
+    // Laufband: Inhalt verdoppeln, damit es nahtlos durchläuft
+    var igLoop = function () {
+      if (!igBox.classList.contains("m-ig-run__track")) return;
+      [].slice.call(igBox.children).forEach(function (li) {
+        var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true");
+        var l = c.querySelector("a"); if (l) l.tabIndex = -1;
+        igBox.appendChild(c);
+      });
+      igBox.classList.add("is-ready");
+    };
     var igFallback = function () {
       igBox.innerHTML = "";
       (igBox.getAttribute("data-fallback") || "").split(",").filter(Boolean).forEach(function (f) {
         igTile(INSTAGRAM_PROFILE, "assets/img/" + f, "", false);
       });
+      igLoop();
     };
     if (INSTAGRAM_FEED_URL && window.fetch) {
       fetch(INSTAGRAM_FEED_URL).then(function (r) { return r.json(); }).then(function (data) {
         var posts = Array.isArray(data) ? data : (data.posts || []);
         if (!posts.length) return igFallback();
-        posts.slice(0, 6).forEach(function (p) {
+        posts.slice(0, 10).forEach(function (p) {
           var isVideo = p.mediaType === "VIDEO";
           var img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || (isVideo ? p.thumbnailUrl : p.mediaUrl) || p.mediaUrl;
           igTile(p.permalink || INSTAGRAM_PROFILE, img, p.prunedCaption || p.caption || "", isVideo);
         });
+        igLoop();
       }).catch(igFallback);
     } else igFallback();
   }

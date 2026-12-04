@@ -53,9 +53,9 @@ Verlinkt dezent im Footer der Startseite. Dateien: `schwingen.html`, `schwingen.
 
 ## Instagram-Feed
 
-Der Bereich «Neu auf Instagram» auf der Startseite zeigt automatisch die 6 neuesten Beiträge, sobald in
+Der Bereich «Neben dem Sägemehl» auf der Startseite zeigt die 10 neuesten Beiträge als Laufband, sobald in
 `main.js` die Variable `INSTAGRAM_FEED_URL` gesetzt ist. Einrichtung (einmalig, gratis):
 1. Auf behold.so ein Konto erstellen und das Instagram-Konto @marc_lustenberger verbinden.
 2. Einen Feed vom Typ «JSON» anlegen und die Feed-URL kopieren (z. B. `https://feeds.behold.so/…`).
 3. Die URL in `main.js` bei `INSTAGRAM_FEED_URL` eintragen.
-Ohne Feed-URL erscheinen sechs Platzhalter-Bilder, die auf das Instagram-Profil verlinken.
+Ohne Feed-URL laufen acht Platzhalter-Bilder durch, die auf das Instagram-Profil verlinken.
