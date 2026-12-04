@@ -505,7 +505,10 @@
     }
   })();
 
-  // Lebendiger Hintergrund: weiche Farbflächen in die Sektionen setzen
+  // Lebendiger Hintergrund: weiche Farbflächen in die Sektionen setzen (laufen nur, wenn sichtbar)
+  var auraIO = "IntersectionObserver" in window ? new IntersectionObserver(function (en) {
+    en.forEach(function (e) { e.target.classList.toggle("is-vis", e.isIntersecting); });
+  }) : null;
   document.querySelectorAll(".m-hero, .m-facts, .sec, .contact, .m-band, .sp-cta, .fs-top").forEach(function (sec) {
     if (sec.querySelector(":scope > .m-aura")) return;
     var a = document.createElement("div");
@@ -513,7 +516,23 @@
     a.innerHTML = "<i></i><i></i><i></i>";
     sec.classList.add("has-aura");
     sec.insertBefore(a, sec.firstChild);
+    if (auraIO) auraIO.observe(sec); else sec.classList.add("is-vis");
   });
+
+  // Hero-Video erst nach dem Laden der Seite holen, damit der Start schnell bleibt
+  var hv = document.querySelector(".m-hero__video");
+  if (hv && !reduce && !(navigator.connection && navigator.connection.saveData)) {
+    var startVideo = function () {
+      hv.src = hv.getAttribute("data-src");
+      hv.addEventListener("playing", function () { hv.classList.add("is-playing"); }, { once: true });
+      var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting) { var q = hv.play(); if (q && q.catch) q.catch(function () {}); } else hv.pause(); });
+      }).observe(hv);
+    };
+    if (document.readyState === "complete") setTimeout(startVideo, 300);
+    else window.addEventListener("load", function () { setTimeout(startVideo, 300); });
+  }
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

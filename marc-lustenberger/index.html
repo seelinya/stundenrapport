@@ -8,6 +8,9 @@
 <meta name="description" content="Marc Lustenberger, Eidgenosse 2025 und Schwinger aus Hasle LU. Schwingen ist meine Leidenschaft – werde Teil von meinem Weg an die Spitze.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -22 154 154'%3E%3Cpath fill='%234F6B7F' d='M0 0H26L53.6 39.6L81.6 0H107V83H138L120.6 109.6H78.6V46L53.6 80.6L28 46V63H0Z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
+<link rel="preload" href="assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/jubel.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="brand.css">
 <!-- @artifact-head-end -->
@@ -185,7 +188,8 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero m-hero" id="top">
-  <img class="hero__img" src="assets/img/jubel.jpg" width="1440" height="960" alt="Marc Lustenberger jubelt nach einem gewonnenen Gang" fetchpriority="high">
+  <img class="hero__img" src="assets/img/jubel.jpg" width="1440" height="960" alt="Marc Lustenberger jubelt nach einem gewonnenen Gang" fetchpriority="high" decoding="async">
+  <video class="m-hero__video" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/hero.mp4"></video>
   <div class="m-hero__shade" aria-hidden="true"></div>
   <div class="m-spot" aria-hidden="true"></div>
   <div class="wrap m-hero__content">
@@ -217,7 +221,7 @@
 <section class="m-about sec" id="ueber-mich">
   <div class="wrap m-about__grid">
     <figure class="m-about__photo rv">
-      <img src="assets/img/portrait-cap.jpg" width="539" height="598" alt="Marc Lustenberger lacht, mit ML-Cap und ML-Shirt" loading="lazy">
+      <img decoding="async" src="assets/img/portrait-cap.jpg" width="539" height="598" alt="Marc Lustenberger lacht, mit ML-Cap und ML-Shirt" loading="lazy">
     </figure>
     <div class="m-about__text rv">
       <p class="m-eyebrow">Über mich</p>
@@ -265,27 +269,27 @@
   </div>
   <ol class="m-slider" data-slider aria-label="Erfolge und Ziele">
       <li class="m-card" tabindex="0">
-        <figure class="m-card__img"><img src="assets/img/bub-saegemehl.jpg" width="321" height="370" alt="Zwei Buben schwingen im Sägemehl" loading="lazy"></figure>
+        <figure class="m-card__img"><img decoding="async" src="assets/img/bub-saegemehl.jpg" width="321" height="370" alt="Zwei Buben schwingen im Sägemehl" loading="lazy"></figure>
         <div class="m-card__body"><b>2010</b><strong>Endlich im Sägemehl</strong><span>Mit sieben Jahren durfte ich endlich mit dem Schwingtraining beginnen</span></div>
       </li>
       <li class="m-card" tabindex="0">
-        <figure class="m-card__img"><img src="assets/img/klein-marc.jpg" width="428" height="713" alt="Klein-Marc auf den Schultern von zwei Jungschwingern" loading="lazy"></figure>
+        <figure class="m-card__img"><img decoding="async" src="assets/img/klein-marc.jpg" width="428" height="713" alt="Klein-Marc auf den Schultern von zwei Jungschwingern" loading="lazy"></figure>
         <div class="m-card__body"><b>2019</b><strong>Jungschwingerkarriere</strong><span>Über 40 Festsiege und mehr als 120 Zweige</span></div>
       </li>
       <li class="m-card" tabindex="0">
-        <figure class="m-card__img"><img src="assets/img/wurf-2.jpg" width="1200" height="800" alt="" loading="lazy"></figure>
+        <figure class="m-card__img"><img decoding="async" src="assets/img/wurf-2.jpg" width="1200" height="800" alt="" loading="lazy"></figure>
         <div class="m-card__body"><b>2019</b><strong>Erster Kranz</strong><span>Schwyzer Kantonales</span></div>
       </li>
       <li class="m-card" tabindex="0">
-        <figure class="m-card__img"><img src="assets/img/lupf.jpg" width="1440" height="960" alt="" loading="lazy"></figure>
+        <figure class="m-card__img"><img decoding="async" src="assets/img/lupf.jpg" width="1440" height="960" alt="" loading="lazy"></figure>
         <div class="m-card__body"><b>2025</b><strong>Erster Festsieg</strong><span>Sachseln – 6 Gänge, 6 Siege</span></div>
       </li>
       <li class="m-card" tabindex="0">
-        <figure class="m-card__img"><img src="assets/img/kranz.jpg" width="800" height="533" alt="" loading="lazy"></figure>
+        <figure class="m-card__img"><img decoding="async" src="assets/img/kranz.jpg" width="800" height="533" alt="" loading="lazy"></figure>
         <div class="m-card__body"><b>2025</b><strong>Eidgenosse</strong><span>ESAF Mollis</span></div>
       </li>
       <li class="m-card" tabindex="0">
-        <figure class="m-card__img"><img src="assets/img/schultern.jpg" width="1440" height="960" alt="" loading="lazy"></figure>
+        <figure class="m-card__img"><img decoding="async" src="assets/img/schultern.jpg" width="1440" height="960" alt="" loading="lazy"></figure>
         <div class="m-card__body"><b>2026</b><strong>Festsieg Innerschweizer</strong><span>Arth</span></div>
       </li>
   </ol>
@@ -303,7 +307,7 @@
         <div class="m-btns"><a class="btn m-btn m-btn--blue" href="#kontakt" data-topic="Sponsoring">Schreib mir</a><a class="btn m-btn m-btn--line" href="sponsoring.html">Mehr erfahren</a></div>
       </div>
       <figure class="m-spons__photo rv">
-        <img src="assets/img/partner-auto.jpg" width="501" height="673" alt="Marc Lustenberger mit einem Partner vor dem Auto mit ML-Logo" loading="lazy">
+        <img decoding="async" src="assets/img/partner-auto.jpg" width="501" height="673" alt="Marc Lustenberger mit einem Partner vor dem Auto mit ML-Logo" loading="lazy">
         <figcaption>Partnerschaft, die man sieht.</figcaption>
       </figure>
     </div>
@@ -358,7 +362,7 @@
 
 <!-- ============ KONTAKT ============ -->
 <section class="contact" id="kontakt">
-  <img class="contact__img" src="assets/img/coaching.jpg" width="1334" height="890" alt="" loading="lazy">
+  <img decoding="async" class="contact__img" src="assets/img/coaching.jpg" width="1334" height="890" alt="" loading="lazy">
   <div class="contact__shade" aria-hidden="true"></div>
   <div class="wrap contact__grid">
     <div class="contact__text">
@@ -524,7 +528,7 @@
 
 <!-- ============ HALTUNG ============ -->
 <section class="m-band">
-  <img class="m-band__img" src="assets/img/zweikampf.jpg" width="1440" height="959" alt="" loading="lazy">
+  <img decoding="async" class="m-band__img" src="assets/img/zweikampf.jpg" width="1440" height="959" alt="" loading="lazy">
   <div class="wrap m-band__inner">
     <blockquote class="m-band__quote">
       <p class="m-band__motto" id="statement">«Ausreden zählen nicht. Aufgeben geht nicht.»</p>
@@ -563,7 +567,7 @@
 </footer>
 
 <!-- @artifact-body-end -->
-<script src="main.js"></script>
-<script src="form.js"></script>
+<script src="main.js" defer></script>
+<script src="form.js" defer></script>
 </body>
 </html>

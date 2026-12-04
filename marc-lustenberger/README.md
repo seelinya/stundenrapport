@@ -59,3 +59,8 @@ Der Bereich «Neben dem Sägemehl» auf der Startseite zeigt die 10 neuesten Bei
 2. Einen Feed vom Typ «JSON» anlegen und die Feed-URL kopieren (z. B. `https://feeds.behold.so/…`).
 3. Die URL in `main.js` bei `INSTAGRAM_FEED_URL` eintragen.
 Ohne Feed-URL laufen acht Platzhalter-Bilder durch, die auf das Instagram-Profil verlinken.
+
+## Hero-Video
+`assets/video/hero.mp4` ist ein Zusammenschnitt aus Fotos (Nah/Fern, Zoomfahrten, S/W, 1280×720, ca. 17 s, ~2 MB).
+Mit echten Videoclips ersetzen: Datei gleich benennen, stumm, ideal 10–20 s, 1280×720, H.264, unter 4 MB.
+Das Video wird erst nach dem Laden der Seite geholt; bis dahin ist `jubel.jpg` zu sehen.
