@@ -1266,3 +1266,6 @@ body { font-weight: 400; }
   .m-wallrest .m-wall--rest { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 22px 30px; }
   .m-wallrest .m-wall--rest .m-wall__logo img { max-height: 38px !important; max-width: 120px !important; }
 }
+/* Instagram: Icon und Text auf gleicher Höhe */
+.m-insta, .m-life .m-insta { display: inline-flex !important; align-items: center; gap: 12px; line-height: 1; }
+.m-insta svg { display: block; flex: none; width: 22px; height: 22px; }
