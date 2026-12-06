@@ -61,6 +61,6 @@ Der Bereich «Neben dem Sägemehl» auf der Startseite zeigt die 10 neuesten Bei
 Ohne Feed-URL laufen acht Platzhalter-Bilder durch, die auf das Instagram-Profil verlinken.
 
 ## Hero-Video
-`assets/video/hero.mp4` ist ein ruhiger Schnitt aus emotionalen Totalen (Jubel, Würfe, Kranz; korrekt auf 16:9 zugeschnitten, ca. 3 s pro Einstellung, weiche Überblendungen, S/W, 1280×720, ca. 16 s, ~1.6 MB). Skript-Parameter: siehe Commit-Verlauf.
+`assets/video/hero.mp4` ist ein Platzhalter-Clip aus emotionalen Totalen mit fliegendem Sägemehl, leichter Handkamera, Lichtreflex und Filmkorn (S/W, 1280×720, ca. 22 s, ~2 MB). Neu rendern: `node tools/hero-video/record.js` (Bilder und Reihenfolge in `tools/hero-video/render.html`).
 Mit echten Videoclips ersetzen: Datei gleich benennen, stumm, ideal 10–20 s, 1280×720, H.264, unter 4 MB.
 Das Video wird erst nach dem Laden der Seite geholt; bis dahin ist `jubel.jpg` zu sehen.
